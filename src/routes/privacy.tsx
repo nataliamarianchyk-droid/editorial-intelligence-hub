@@ -125,14 +125,13 @@ function PrivacyPage() {
               Für nicht notwendige Cookies — insbesondere zu Analysezwecken (siehe Ziffer 6) —
               holen wir Ihre Einwilligung über ein Consent-Banner ein. Analyse-Dienste werden
               erst geladen und setzen erst dann Cookies, nachdem Sie im Banner aktiv
-              zugestimmt haben („Accept"). Bis dahin bleibt die Datenverarbeitung durch diese
-              Dienste gesperrt (Google Consent Mode v2, Standardstatus „denied").
+              zugestimmt haben („Accept").
             </p>
             <p>
               Ihre Einwilligung ist freiwillig und jederzeit mit Wirkung für die Zukunft
-              widerrufbar. Sie können Ihre Auswahl widerrufen, indem Sie das im Browser
-              gespeicherte Consent-Cookie (<code>nm_consent</code>) löschen und die Seite neu
-              laden; das Banner erscheint anschließend erneut.
+              widerrufbar. Sie können Ihre Auswahl jederzeit über „Cookie settings“ im Footer
+              ändern; bei Widerruf werden die Analyse-Cookies gelöscht und der Dienst wird
+              nicht mehr geladen.
             </p>
           </Section>
 
@@ -300,9 +299,10 @@ function PrivacyPage() {
           <Section n="5" title="Cookies & consent" en>
             <p>
               Necessary cookies are set under § 25(2) TDDDG / Art. 6(1)(f). Non-necessary
-              (analytics) cookies load only after you actively accept via our consent banner
-              (Google Consent Mode v2, default "denied"). Consent is voluntary and revocable
-              at any time by deleting the <code>nm_consent</code> cookie and reloading.
+              (analytics) cookies load only after you actively accept via our consent banner.
+              Consent is voluntary. You can change your choice at any time under "Cookie
+              settings" in the footer; on withdrawal the analytics cookies are deleted and the
+              service is no longer loaded.
             </p>
           </Section>
 

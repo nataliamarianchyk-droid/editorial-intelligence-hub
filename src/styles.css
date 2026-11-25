@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/montserrat/wght.css";
 
 .google-owner-sign-in {
   --google-background: #ffffff;
@@ -40,8 +41,8 @@
   --color-paper-warm: var(--paper-warm);
   --color-ink-navy: var(--ink-navy);
   --color-ink-deep: var(--ink-deep);
-  --font-serif: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -75,7 +76,7 @@
     -webkit-font-smoothing: antialiased;
   }
   .font-display {
-    font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
     letter-spacing: -0.015em;
   }
