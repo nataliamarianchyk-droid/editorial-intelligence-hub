@@ -6,7 +6,7 @@ type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; [k:
 
 export function loadGoogleAnalytics(): boolean {
   if (typeof window === "undefined") return false;
-  const w = window as W;
+  const w = window as unknown as W;
   if (w.__nmGaLoaded) return false;
   w.__nmGaLoaded = true;
   w[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
@@ -44,7 +44,7 @@ export function gaCookieNames(cookie: string): string[] {
 
 export function disableGoogleAnalytics() {
   if (typeof window === "undefined") return;
-  (window as W)[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+  (window as unknown as W)[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
   const host = location.hostname;
   const domains = ["", `;domain=${host}`, `;domain=.${host}`, ";domain=.nm-insight.com"];
   for (const name of gaCookieNames(document.cookie)) {
