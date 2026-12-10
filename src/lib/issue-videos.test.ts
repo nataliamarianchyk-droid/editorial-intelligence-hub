@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isValidYoutubeId, youtubeEmbedUrl, youtubeEmbedBaseUrl, youtubeWatchUrl, issueVideoFor, isoDuration, formatDuration } from "./issue-videos";
+import { isValidYoutubeId, youtubeEmbedUrl, youtubeEmbedBaseUrl, youtubeWatchUrl, issueVideoFor, latestIssueVideo, isoDuration, formatDuration } from "./issue-videos";
 
 test("valid 11-char id builds nocookie embed and watch URLs", () => {
   assert.equal(youtubeEmbedBaseUrl("mZlnyETenXk"), "https://www.youtube-nocookie.com/embed/mZlnyETenXk");
@@ -28,4 +28,8 @@ test("only Issue 01 has a video, 1:15 long", () => {
   assert.equal(issueVideoFor("german-advertising-market-2026"), null);
   assert.equal(isoDuration(75), "PT1M15S");
   assert.equal(formatDuration(75), "1:15");
+});
+
+test("latest issue video is currently Visibility Is Not Pipeline", () => {
+  assert.equal(latestIssueVideo()?.slug, "visibility-is-not-pipeline");
 });

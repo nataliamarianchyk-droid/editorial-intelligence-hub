@@ -40,5 +40,19 @@ export function issueVideoFor(slug: string): IssueVideo | null {
   return v && isValidYoutubeId(v.youtubeId) ? v : null;
 }
 
+/** Selects the newest valid video by its absolute publication time. */
+export function latestIssueVideo(): { slug: string; video: IssueVideo } | null {
+  let latest: { slug: string; video: IssueVideo } | null = null;
+  let latestTime = -Infinity;
+  for (const [slug, video] of Object.entries(issueVideos)) {
+    const publishedTime = new Date(video.publishedAt).getTime();
+    if (isValidYoutubeId(video.youtubeId) && Number.isFinite(publishedTime) && publishedTime > latestTime) {
+      latest = { slug, video };
+      latestTime = publishedTime;
+    }
+  }
+  return latest;
+}
+
 export const formatDuration = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 export const isoDuration = (s: number) => `PT${Math.floor(s / 60) ? `${Math.floor(s / 60)}M` : ""}${s % 60 ? `${s % 60}S` : ""}`;

@@ -111,11 +111,11 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href="https://www.linkedin.com/company/nm-insight/"
+                href="https://www.linkedin.com/in/nmarianchyk/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[var(--accent-cyan)] inline-flex items-center gap-1.5"
-                aria-label="NM Insight on LinkedIn"
+                aria-label="Natalia Marianchyk on LinkedIn"
               >
                 <svg
                   viewBox="0 0 24 24"

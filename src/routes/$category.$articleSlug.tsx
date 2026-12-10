@@ -8,7 +8,7 @@ import { germanMarketFaq } from "@/lib/german-market-faq";
 import { JobSearchReadingTools } from "@/components/job-search-article";
 import { AiTakeaways } from "@/components/ai-takeaways";
 import { IssueVideo } from "@/components/issue-video";
-import { issueVideoFor, youtubeEmbedBaseUrl, isoDuration } from "@/lib/issue-videos";
+import { issueVideoFor, latestIssueVideo, youtubeWatchUrl, formatDuration, youtubeEmbedBaseUrl, isoDuration } from "@/lib/issue-videos";
 import { issueCovers } from "@/lib/issue-covers";
 
 export const Route = createFileRoute("/$category/$articleSlug")({
@@ -147,6 +147,10 @@ function ArticlePage() {
   const isIssueEight = article.slug === "chatgpt-ads-germany-measurement";
   const isMarkdownIssue = isJobSearch || isIssueEight || article.format === "field-guide";
   const [active, setActive] = useState(content.toc[0]?.id ?? "");
+  const ownVideo = issueVideoFor(article.slug);
+  const nextVideo = ownVideo ? { slug: article.slug, video: ownVideo } : latestIssueVideo();
+  const nextVideoArticle = nextVideo ? insights.find((i) => i.slug === nextVideo.slug) : undefined;
+  const watchUrl = nextVideo ? youtubeWatchUrl(nextVideo.video.youtubeId) : null;
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -267,10 +271,10 @@ function ArticlePage() {
               <div className="mt-16 border-t border-black/10 pt-10 grid grid-cols-[64px_1fr] gap-5">
                 {author.image ? (
                   <a
-                    href={author.linkedin}
+                    href={authors.natalia.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${author.name} on LinkedIn`}
+                    aria-label="Natalia Marianchyk on LinkedIn"
                     className="block h-16 w-16 overflow-hidden rounded-full border border-[var(--accent-cyan)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cyan)] focus-visible:ring-offset-2"
                   >
                     <img
@@ -291,12 +295,12 @@ function ArticlePage() {
                   </p>
                   <p className="mt-2 text-xs text-black/45 font-sans">
                     <a
-                      href={author.linkedin}
+                      href={authors.natalia.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-[var(--ink-navy)] underline decoration-black/20"
                     >
-                      Connect on LinkedIn
+                      {author.name === "NM Editorial" ? "Natalia Marianchyk on LinkedIn" : "Connect on LinkedIn"}
                     </a>
                     <span className="mx-2">·</span>
                     <a
@@ -317,38 +321,35 @@ function ArticlePage() {
         {/* End CTA on dark */}
         <section className="bg-[var(--cream-deep)]">
           <div className="mx-auto max-w-5xl px-6 py-24 text-center">
-            <p className="eyebrow">Keep reading</p>
+            <p className="eyebrow">{nextVideo && watchUrl ? "Watch next" : "Keep reading"}</p>
             <h2 className="font-display text-4xl md:text-5xl text-[var(--ink-deep)] mt-4 leading-tight">
-              One editorial email per month. No noise.
+              {nextVideo && watchUrl
+                ? `${nextVideo.slug === article.slug ? "This issue" : nextVideoArticle?.issue ?? "This issue"}, in ${formatDuration(nextVideo.video.durationSeconds)} minutes.`
+                : "One editorial email per month. No noise."}
             </h2>
-            <p className="mt-5 text-[var(--ink-deep)]/65 max-w-xl mx-auto">
-              If this was useful, you can get each new issue by email as it publishes.
-            </p>
+            {nextVideo && watchUrl && <p className="mt-5 text-[var(--ink-deep)]/65 max-w-xl mx-auto">
+              {nextVideo.video.title}
+            </p>}
             <div className="mt-10 flex flex-wrap justify-center gap-3">
+              {nextVideo && watchUrl && <a
+                href={watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[var(--accent-cyan)] text-[var(--cream)] px-7 py-3 text-sm font-medium hover:brightness-110"
+              >
+                Watch on YouTube ↗
+              </a>}
               <Link
                 to="/"
                 hash="updates"
-                className="rounded-full bg-[var(--accent-cyan)] text-[var(--cream)] px-7 py-3 text-sm font-medium hover:brightness-110"
+                className={nextVideo && watchUrl
+                  ? "rounded-full border border-[var(--ink-deep)]/25 text-[var(--ink-deep)] px-7 py-3 text-sm hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                  : "rounded-full bg-[var(--accent-cyan)] text-[var(--cream)] px-7 py-3 text-sm font-medium hover:brightness-110"}
               >
-                Subscribe to Insights
+                Get new issues by email
               </Link>
-              <a
-                href="https://nm-insight.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-[var(--ink-deep)]/25 text-[var(--ink-deep)] px-7 py-3 text-sm hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
-              >
-                Explore NM Insight Services
-              </a>
-              <a
-                href="https://www.linkedin.com/company/nm-insight/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-transparent text-[var(--ink-deep)]/60 px-7 py-3 text-sm hover:text-[var(--accent-cyan)]"
-              >
-                Follow NM Insight on LinkedIn →
-              </a>
             </div>
+            {nextVideo && watchUrl && <p className="mt-5 text-xs text-[var(--ink-deep)]/60">One email per month. No noise.</p>}
           </div>
         </section>
 
